@@ -1,10 +1,9 @@
 from pathlib import Path
-from typing import Optional
 
 import aiofiles
 import aiohttp
 import requests
-from pydantic import validator
+from pydantic import field_validator
 
 from api2ch.config import API_BASE, downloads_dir
 from api2ch.models.base import Base
@@ -130,7 +129,8 @@ class Image(File):
     def original_name(self) -> str:
         return self.fullname
 
-    @validator('type')
+    @field_validator('type')
+    @classmethod
     def type_check(cls, v):
         assert v in (1, 2, 4)
         return v
@@ -141,8 +141,8 @@ class Video(File):
     displayname: str
     md5: str
     nsfw: bool
-    duration: Optional[str]
-    duration_secs: Optional[int]
+    duration: str | None
+    duration_secs: int | None
 
     @property
     def original_name(self) -> str:
@@ -156,7 +156,8 @@ class Video(File):
     def is_mp4(self) -> bool:
         return self.type == 10
 
-    @validator('type')
+    @field_validator('type')
+    @classmethod
     def type_check(cls, v):
         assert v in (6, 10)
         return v
@@ -167,7 +168,8 @@ class Sticker(File):
     pack: str
     sticker: str
 
-    @validator('type')
+    @field_validator('type')
+    @classmethod
     def type_check(cls, v):
         assert v in (100,)
         return v

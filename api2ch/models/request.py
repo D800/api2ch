@@ -1,5 +1,3 @@
-from typing import Union
-
 from api2ch.models.base import Request
 from api2ch.models.response import ResponseBoards, ResponseBoardsByTypes, ResponseCatalog, ResponseCatalogByDate, ResponsePage, \
     ResponseSinglePost, ResponseThread, ResponseThreadPostsByNum, ResponseThreadPostsByPost, ResponseThreads
@@ -46,7 +44,7 @@ class RequestPage(Request):
     __returning__ = ResponsePage
 
     board: str
-    page: Union[str, int]
+    page: str | int
 
     def url(self, base: str) -> str:
         return f'{base}/{self.board}/{self.page}.json'
@@ -82,7 +80,7 @@ class RequestThreadPostsByPost(Request):
 
     board: str
     thread: Union[str, int]
-    post: Union[str, int]
+    post: str | int
 
     def url(self, base: str) -> str:
         return f'{base}/makaba/mobile.fcgi?task=get_thread&board={self.board}&thread={self.thread}&post={self.post}'
@@ -92,7 +90,7 @@ class RequestSinglePost(Request):
     __returning__ = ResponseSinglePost
 
     board: str
-    post: Union[str, int]
+    post: str | int
 
     def url(self, base: str) -> str:
         return f'{base}/makaba/mobile.fcgi?task=get_post&board={self.board}&post={self.post}'

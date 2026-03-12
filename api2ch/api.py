@@ -1,5 +1,5 @@
+import asyncio
 import json
-from typing import Union
 
 import aiohttp
 import requests
@@ -77,11 +77,11 @@ class Api2ch(Api2chBase):
         result = json.loads(response.content)
         if self.raw:
             return result
-        result = request.__returning__.parse_obj(result)
+        result = request.__returning__.model_validate(result)
         result.request = request
         return result
 
-    def thread(self, board: str, thread: Union[str, int]) -> ResponseThread:
+    def thread(self, board: str, thread: str | int) -> ResponseThread:
         return RequestThread(api=self, board=board, thread=thread).do()
 
     def threads(self, board: str) -> ResponseThreads:
@@ -93,7 +93,7 @@ class Api2ch(Api2chBase):
     def catalog_by_date(self, board: str) -> ResponseCatalogByDate:
         return RequestCatalogByDate(api=self, board=board).do()
 
-    def page(self, board: str, page: Union[str, int]) -> ResponsePage:
+    def page(self, board: str, page: str | int) -> ResponsePage:
         return RequestPage(api=self, board=board, page=page).do()
 
     def boards(self) -> ResponseBoards:
@@ -102,13 +102,13 @@ class Api2ch(Api2chBase):
     def boards_by_types(self) -> ResponseBoardsByTypes:
         return RequestBoardsByTypes(api=self).do()
 
-    def thread_posts_by_num(self, board: str, thread: Union[str, int], num: Union[str, int]) -> ResponseThreadPostsByNum:
+    def thread_posts_by_num(self, board: str, thread: str | int, num: str | int) -> ResponseThreadPostsByNum:
         return RequestThreadPostsByNum(api=self, board=board, thread=thread, num=num).do()
 
-    def thread_posts_by_post(self, board: str, thread: Union[str, int], post: Union[str, int]) -> ResponseThreadPostsByPost:
+    def thread_posts_by_post(self, board: str, thread: str | int, post: str | int) -> ResponseThreadPostsByPost:
         return RequestThreadPostsByPost(api=self, board=board, thread=thread, post=post).do()
 
-    def single_post(self, board: str, post: Union[str, int]) -> ResponseSinglePost:
+    def single_post(self, board: str, post: str | int) -> ResponseSinglePost:
         return RequestSinglePost(api=self, board=board, post=post).do()
 
 
@@ -127,6 +127,7 @@ class Api2chAsync(Api2chBase):
         :return: None
         """
         await self.session.close()
+        await asyncio.sleep(0)  # flush pending callbacks
 
     async def __aenter__(self):
         return self
@@ -141,11 +142,11 @@ class Api2chAsync(Api2chBase):
             result = json.loads(await response.read())
             if self.raw:
                 return result
-            result = request.__returning__.parse_obj(result)
+            result = request.__returning__.model_validate(result)
             result.request = request
             return result
 
-    async def thread(self, board: str, thread: Union[str, int]) -> ResponseThread:
+    async def thread(self, board: str, thread: str | int) -> ResponseThread:
         return await RequestThread(api=self, board=board, thread=thread).do_async()
 
     async def threads(self, board: str) -> ResponseThreads:
@@ -157,7 +158,7 @@ class Api2chAsync(Api2chBase):
     async def catalog_by_date(self, board: str) -> ResponseCatalogByDate:
         return await RequestCatalogByDate(api=self, board=board).do_async()
 
-    async def page(self, board: str, page: Union[str, int]) -> ResponsePage:
+    async def page(self, board: str, page: str | int) -> ResponsePage:
         return await RequestPage(api=self, board=board, page=page).do_async()
 
     async def boards(self) -> ResponseBoards:
@@ -166,11 +167,11 @@ class Api2chAsync(Api2chBase):
     async def boards_by_types(self) -> ResponseBoardsByTypes:
         return await RequestBoardsByTypes(api=self).do_async()
 
-    async def thread_posts_by_num(self, board: str, thread: Union[str, int], num: Union[str, int]) -> ResponseThreadPostsByNum:
+    async def thread_posts_by_num(self, board: str, thread: str | int, num: str | int) -> ResponseThreadPostsByNum:
         return await RequestThreadPostsByNum(api=self, board=board, thread=thread, num=num).do_async()
 
-    async def thread_posts_by_post(self, board: str, thread: Union[str, int], post: Union[str, int]) -> ResponseThreadPostsByPost:
+    async def thread_posts_by_post(self, board: str, thread: str | int, post: str | int) -> ResponseThreadPostsByPost:
         return await RequestThreadPostsByPost(api=self, board=board, thread=thread, post=post).do_async()
 
-    async def single_post(self, board: str, post: Union[str, int]) -> ResponseSinglePost:
+    async def single_post(self, board: str, post: str | int) -> ResponseSinglePost:
         return await RequestSinglePost(api=self, board=board, post=post).do_async()

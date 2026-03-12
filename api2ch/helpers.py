@@ -45,6 +45,5 @@ def download_thread_media(
 
             return await asyncio.gather(*coros)
 
-    loop = asyncio.get_event_loop()
-    size = sum(loop.run_until_complete(download()))
+    size = sum(asyncio.run(download()))
     return prettify_bytes(size)

@@ -1,5 +1,4 @@
 import re
-from typing import Tuple
 from urllib.parse import ParseResult, urlparse
 
 from api2ch.config import BOARDS, hostname_mirrors
@@ -13,7 +12,7 @@ def prettify_bytes(size: float) -> str:
     return f'{size:.0f} {unit}' if unit in ('Б', 'Кб') else f'{size:.2f} {unit}'
 
 
-def parse_url(url: str) -> Tuple[bool, str, int]:
+def parse_url(url: str) -> tuple[bool, str, int]:
     """
     Parse url with checks
     :param url: example: 'https://2ch.hk/api/res/1.html'

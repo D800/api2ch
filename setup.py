@@ -33,6 +33,7 @@ module_name = 'api2ch'
 module = get_module(module_name)
 
 setuptools.setup(
+    python_requires='>=3.10',
     name=module_name,
     version=module.__version__,
     author=module.__author__,

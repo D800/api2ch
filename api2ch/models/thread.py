@@ -1,5 +1,4 @@
 import datetime
-from typing import List, Optional
 
 from api2ch.config import API_BASE
 from api2ch.models.base import Base
@@ -8,7 +7,7 @@ from api2ch.utils import clear_html, convert_html
 
 
 class Thread(Base):
-    posts: Optional[List[Post]]
+    posts: list[Post] | None
 
 
 class ThreadWithStats(Thread):

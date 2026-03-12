@@ -1,19 +1,20 @@
-from typing import Any, Optional
+from typing import Any
 
-from pydantic import BaseConfig, BaseModel, Extra
+from pydantic import BaseModel, ConfigDict
 
 
 class Base(BaseModel):
-    api: Optional[Any]
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+        extra='allow',
+        use_enum_values=True,
+    )
 
-    class Config(BaseConfig):
-        anystr_strip_whitespace = True
-        extra = Extra.allow
-        use_enum_values = True
+    api: Any | None = None
 
 
 class Response(Base):
-    request: Optional['Request']
+    request: 'Request' | None = None
 
 
 class Request(Base):
@@ -31,4 +32,4 @@ class Request(Base):
         return await api.request(self)
 
 
-Response.update_forward_refs()
+Response.model_rebuild()

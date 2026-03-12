@@ -1,5 +1,4 @@
 import datetime
-from typing import List, Optional, Union
 
 from api2ch.config import API_BASE
 from api2ch.models.auxiliary import BannedStatus
@@ -25,7 +24,7 @@ class Post(Base):
     def body_text(self):
         return clear_html(self.comment)
 
-    files: List[Union[Image, Video, Sticker, File]]
+    files: list[Image | Video | Sticker | File]
     timestamp: int
     date: str
 
@@ -61,9 +60,9 @@ class Post(Base):
     name: str
     trip: str
 
-    number: Optional[int]
-    tags: Optional[str]
-    trip_type: Optional[str]
-    unique_posters: Optional[str]
-    files_count: Optional[int]
-    posts_count: Optional[int]
+    number: int | None
+    tags: str | None
+    trip_type: str | None
+    unique_posters: str | None
+    files_count: int | None
+    posts_count: int | None

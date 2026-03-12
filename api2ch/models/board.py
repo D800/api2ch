@@ -1,5 +1,3 @@
-from typing import List, Optional
-
 from pydantic import Field
 
 from api2ch.models.auxiliary import NewsAbu, Top, Icon
@@ -25,7 +23,7 @@ class BoardInfoBase(Base):
 
 class BoardInfoMini(BoardInfoBase):
     category: str
-    icons: List[Icon]
+    icons: list[Icon]
     id: str
     name: str
     pages: int
@@ -40,8 +38,8 @@ class BoardInfo(BoardInfoBase):
     board_name: str = Field(alias='BoardName')
     advert_bottom_image: str
     advert_bottom_link: str
-    advert_mobile_image: Optional[str]
-    advert_mobile_link: Optional[str]
+    advert_mobile_image: str | None
+    advert_mobile_link: str | None
     advert_top_image: str
     advert_top_link: str
     board_banner_image: str
@@ -50,8 +48,8 @@ class BoardInfo(BoardInfoBase):
     enable_video: bool
     max_comment: int
     max_files_size: int
-    news_abu: List[NewsAbu]
-    top: List[Top]
+    news_abu: list[NewsAbu]
+    top: list[Top]
 
 
 class Board(Base):
